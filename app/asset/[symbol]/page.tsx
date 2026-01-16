@@ -1,26 +1,54 @@
+import { notFound } from "next/navigation";
 import { PriceHeader } from "@/components/asset/price-header";
 import { StatisticsPanel } from "@/components/asset/statistics-panel";
+import { AIInsightPanel } from "@/components/asset/ai-insight-panel";
 import { NewsSection } from "@/components/asset/news-section";
+import { getAssetBySymbol } from "@/lib/db/models/asset";
+import { getLatestAIInsightBySymbol } from "@/lib/db/models/ai-insight";
 
 interface PageProps {
-  params: { symbol: string };
+  params: Promise<{ symbol: string }>;
 }
 
-export default function AssetDetailPage({ params }: PageProps) {
-  const { symbol } = params;
+export default async function AssetDetailPage({ params }: PageProps) {
+  const { symbol } = await params;
+  const normalizedSymbol = symbol.toUpperCase();
 
-  // Empty state - no data, just structure
+  // Fetch asset data
+  const asset = await getAssetBySymbol(normalizedSymbol);
+
+  if (!asset) {
+    notFound();
+  }
+
+  // Fetch AI insight if available
+  const aiInsight = await getLatestAIInsightBySymbol(normalizedSymbol);
+
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-12">
         <PriceHeader
-          symbol={symbol.toUpperCase()}
-          name=""
-          price={0}
-          percentChange24h={0}
+          symbol={asset.symbol}
+          name={asset.name}
+          price={asset.price.usd}
+          percentChange24h={asset.percentChange24h}
         />
 
-        <StatisticsPanel marketCap={0} volume24h={0} rank={0} />
+        <StatisticsPanel
+          marketCap={asset.marketCap}
+          volume24h={asset.volume24h}
+          rank={asset.rank}
+        />
+
+        {aiInsight && (
+          <AIInsightPanel
+            signal={aiInsight.signal}
+            confidence={aiInsight.confidence}
+            reasoning={aiInsight.reasoning}
+            generatedAt={aiInsight.generatedAt}
+            modelVersion={aiInsight.modelVersion}
+          />
+        )}
 
         <NewsSection news={[]} />
       </div>

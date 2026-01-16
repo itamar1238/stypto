@@ -7,6 +7,8 @@ interface AssetListItemProps {
   price: number;
   percentChange24h: number;
   rank: number;
+  aiSignal?: "bullish" | "neutral" | "bearish";
+  aiConfidence?: number;
 }
 
 export function AssetListItem({
@@ -15,6 +17,8 @@ export function AssetListItem({
   price,
   percentChange24h,
   rank,
+  aiSignal,
+  aiConfidence,
 }: AssetListItemProps) {
   const isPositive = percentChange24h > 0;
   const isNegative = percentChange24h < 0;
@@ -27,28 +31,32 @@ export function AssetListItem({
   return (
     <Link
       href={`/asset/${symbol.toLowerCase()}`}
-      className="block transition-colors hover:bg-foreground/5"
+      className="block transition-colors hover:bg-foreground/[0.02]"
     >
-      <div className="px-4 py-3">
-        <div className="flex items-center justify-between">
+      <div className="px-6 py-4">
+        <div className="flex items-center justify-between gap-8">
           {/* Left: Rank + Symbol + Name */}
-          <div className="flex items-center gap-4 min-w-0 flex-1">
-            <Text variant="body" color="muted" className="w-8 text-right">
+          <div className="flex items-center gap-6 min-w-0 flex-1">
+            <Text
+              variant="body"
+              color="muted"
+              className="w-6 text-right text-sm tabular-nums"
+            >
               {rank}
             </Text>
             <div className="min-w-0">
               <Text variant="body" className="font-semibold">
                 {symbol}
               </Text>
-              <Text variant="body" color="muted" className="truncate">
+              <Text variant="body" color="muted" className="text-sm truncate">
                 {name}
               </Text>
             </div>
           </div>
 
-          {/* Right: Price + Change */}
-          <div className="flex items-center gap-6 text-right">
-            <Text variant="numeric" className="min-w-[100px]">
+          {/* Right: Price + Change + AI Signal */}
+          <div className="flex items-center gap-8 text-right">
+            <Text variant="numeric" className="min-w-[110px] text-base">
               $
               {price.toLocaleString("en-US", {
                 minimumFractionDigits: 2,
@@ -58,11 +66,28 @@ export function AssetListItem({
             <Text
               variant="numeric"
               color={changeColor}
-              className="min-w-[80px]"
+              className="min-w-[70px] text-sm"
             >
               {isPositive ? "+" : ""}
               {percentChange24h.toFixed(2)}%
             </Text>
+            {aiSignal && (
+              <div className="min-w-[65px]">
+                <Text
+                  variant="body"
+                  color={
+                    aiSignal === "bullish"
+                      ? "positive"
+                      : aiSignal === "bearish"
+                      ? "negative"
+                      : "muted"
+                  }
+                  className="text-xs capitalize"
+                >
+                  {aiSignal}
+                </Text>
+              </div>
+            )}
           </div>
         </div>
       </div>

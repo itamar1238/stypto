@@ -31,9 +31,9 @@ export function PriceHeader({
     : "muted";
 
   return (
-    <div className="mb-8">
-      <div className="mb-4">
-        <Text variant="body" color="muted" className="mb-1">
+    <div className="mb-12">
+      <div className="mb-6">
+        <Text variant="body" color="muted" className="mb-2 text-sm">
           {name}
         </Text>
         <Text as="h1" variant="display">
@@ -41,7 +41,7 @@ export function PriceHeader({
         </Text>
       </div>
 
-      <div className="mb-6">
+      <div className="mb-8 flex items-baseline gap-4">
         <Text variant="numeric" className="text-4xl">
           $
           {price.toLocaleString("en-US", {
@@ -49,26 +49,29 @@ export function PriceHeader({
             maximumFractionDigits: 2,
           })}
         </Text>
-        <Text variant="numeric" color={changeColor} className="ml-4">
+        <Text variant="numeric" color={changeColor} className="text-lg">
           {isPositive ? "+" : ""}
           {percentChange24h.toFixed(2)}%
         </Text>
       </div>
 
       <div className="flex gap-2">
-        {timeframes.map((timeframe) => (
-          <button
-            key={timeframe}
-            onClick={() => setSelectedTimeframe(timeframe)}
-            className={`px-3 py-1 text-xs rounded-[4px] transition-colors ${
-              selectedTimeframe === timeframe
-                ? "bg-accent text-background"
-                : "text-muted hover:bg-foreground/5"
-            }`}
-          >
-            {timeframe}
-          </button>
-        ))}
+        {timeframes.map((timeframe) => {
+          const isSelected = selectedTimeframe === timeframe;
+          return (
+            <button
+              key={timeframe}
+              onClick={() => setSelectedTimeframe(timeframe)}
+              className={
+                isSelected
+                  ? "px-3 py-1.5 text-xs rounded transition-all duration-200 bg-accent text-background shadow-sm"
+                  : "px-3 py-1.5 text-xs rounded transition-all duration-200 text-muted hover:bg-foreground/5 hover:text-foreground"
+              }
+            >
+              {timeframe}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

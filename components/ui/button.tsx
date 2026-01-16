@@ -10,27 +10,34 @@ interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = "primary", size = "md", className = "", ...props }, ref) => {
-    const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+    // Determine complete class string based on variant and size
+    let classes =
+      "inline-flex items-center justify-center font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-accent/30 active:scale-95";
 
-    const variantStyles: Record<ButtonVariant, string> = {
-      primary: "bg-accent text-background hover:opacity-90",
-      secondary: "border border-border bg-surface hover:bg-foreground/5",
-      ghost: "hover:bg-foreground/5",
-    };
+    // Add variant classes
+    if (variant === "primary") {
+      classes +=
+        " bg-accent text-white hover:bg-accent/90 shadow-md hover:shadow-lg";
+    } else if (variant === "secondary") {
+      classes +=
+        " border-2 border-primary bg-surface text-primary hover:bg-primary hover:text-white";
+    } else if (variant === "ghost") {
+      classes += " hover:bg-primary/10 text-foreground";
+    }
 
-    const sizeStyles: Record<ButtonSize, string> = {
-      sm: "h-8 px-3 text-sm rounded-[4px]",
-      md: "h-10 px-4 text-sm rounded-[var(--radius)]",
-    };
+    // Add size classes
+    if (size === "sm") {
+      classes += " h-9 px-4 text-sm rounded-lg";
+    } else if (size === "md") {
+      classes += " h-11 px-6 text-base rounded-xl";
+    }
 
-    return (
-      <button
-        ref={ref}
-        className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
-        {...props}
-      />
-    );
+    // Add custom className if provided
+    if (className) {
+      classes += " " + className;
+    }
+
+    return <button ref={ref} className={classes} {...props} />;
   }
 );
 

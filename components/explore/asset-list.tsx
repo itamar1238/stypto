@@ -7,6 +7,8 @@ interface Asset {
   price: number;
   percentChange24h: number;
   rank: number;
+  aiSignal?: "bullish" | "neutral" | "bearish";
+  aiConfidence?: number;
 }
 
 interface AssetListProps {
@@ -35,6 +37,8 @@ export function AssetList({ assets }: AssetListProps) {
             price={asset.price}
             percentChange24h={asset.percentChange24h}
             rank={asset.rank}
+            aiSignal={asset.aiSignal}
+            aiConfidence={asset.aiConfidence}
           />
         ))}
       </div>

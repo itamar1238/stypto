@@ -16,27 +16,39 @@ export function Text({
   className = "",
   ...props
 }: TextProps) {
-  const variantStyles: Record<TextVariant, string> = {
-    display: "text-[2rem] leading-[2.5rem] font-semibold tracking-tight",
-    body: "text-sm leading-6 font-normal",
-    bodyLarge: "text-base leading-7 font-normal",
-    numeric: "font-mono font-medium tracking-tight tabular-nums",
-    label: "text-xs leading-4 font-medium tracking-wide uppercase",
-  };
+  let classes = "";
 
-  const colorStyles: Record<TextColor, string> = {
-    foreground: "text-foreground",
-    muted: "text-muted",
-    positive: "text-[var(--positive)]",
-    negative: "text-[var(--negative)]",
-  };
+  // Add variant styles
+  if (variant === "display") {
+    classes +=
+      "text-3xl sm:text-4xl leading-tight font-semibold tracking-tight";
+  } else if (variant === "bodyLarge") {
+    classes += "text-base leading-relaxed font-normal";
+  } else if (variant === "body") {
+    classes += "text-sm leading-normal font-normal";
+  } else if (variant === "numeric") {
+    classes += "font-mono font-medium tracking-tight tabular-nums";
+  } else if (variant === "label") {
+    classes += "text-xs leading-tight font-medium tracking-wide uppercase";
+  }
 
-  return (
-    <Component
-      className={`${variantStyles[variant]} ${colorStyles[color]} ${className}`}
-      {...props}
-    />
-  );
+  // Add color styles
+  if (color === "foreground") {
+    classes += " text-foreground";
+  } else if (color === "muted") {
+    classes += " text-muted";
+  } else if (color === "positive") {
+    classes += " text-positive";
+  } else if (color === "negative") {
+    classes += " text-negative";
+  }
+
+  // Add custom className if provided
+  if (className) {
+    classes += " " + className;
+  }
+
+  return <Component className={classes} {...props} />;
 }
 
 export type { TextProps };

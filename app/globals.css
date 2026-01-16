@@ -1,36 +1,113 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --surface: #f9fafb;
-  --foreground: #171717;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --accent: #18181b;
-  --positive: #16a34a;
-  --negative: #dc2626;
-  --radius: 8px;
+@theme {
+  /* Dark Theme Color Palette */
+  --color-background: #131316;
+  --color-surface: #1a1a1d;
+  --color-foreground: #e6e6e6;
+  --color-primary: #f8be2a;
+  --color-secondary: #ff8b07;
+  --color-accent: #f8be2a;
+  --color-muted: #9ca3af;
+  --color-border: #2a2a2e;
+  --color-positive: #10b981;
+  --color-negative: #ef4444;
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-family-sans: var(--font-geist-sans, system-ui, sans-serif);
+  --font-family-mono: var(--font-geist-mono, ui-monospace, monospace);
+
+  /* Border radius */
+  --radius-default: 0.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --surface: #18181b;
-    --foreground: #ededed;
-    --muted: #9ca3af;
-    --border: #27272a;
-    --accent: #fafafa;
-    --positive: #22c55e;
-    --negative: #ef4444;
+  @theme {
+    --color-background: #131316;
+    --color-surface: #1a1a1d;
+    --color-foreground: #e6e6e6;
+    --color-primary: #f8be2a;
+    --color-secondary: #ff8b07;
+    --color-accent: #f8be2a;
+    --color-muted: #9ca3af;
+    --color-border: #2a2a2e;
+    --color-positive: #10b981;
+    --color-negative: #ef4444;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Organic animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
+}
+
+/* Smooth transitions */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus visible improvements */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-default);
 }

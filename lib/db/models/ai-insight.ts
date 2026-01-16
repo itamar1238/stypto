@@ -53,3 +53,31 @@ export async function getLatestAIInsightBySymbol(
     );
   return insight;
 }
+
+export async function getLatestAIInsightsBySymbols(
+  symbols: string[]
+): Promise<Map<string, AIInsight>> {
+  if (symbols.length === 0) {
+    return new Map();
+  }
+
+  const db = await getDatabase();
+  const insights = await db
+    .collection<AIInsight>(COLLECTION_NAME)
+    .find({
+      assetSymbol: { $in: symbols },
+      expiresAt: { $gt: new Date() },
+    })
+    .toArray();
+
+  // Create map of symbol -> latest insight
+  const insightMap = new Map<string, AIInsight>();
+  for (const insight of insights) {
+    const existing = insightMap.get(insight.assetSymbol);
+    if (!existing || insight.generatedAt > existing.generatedAt) {
+      insightMap.set(insight.assetSymbol, insight);
+    }
+  }
+
+  return insightMap;
+}

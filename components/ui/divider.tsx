@@ -8,19 +8,24 @@ interface DividerProps extends ComponentPropsWithoutRef<"div"> {
 
 const Divider = forwardRef<HTMLDivElement, DividerProps>(
   ({ orientation = "horizontal", className = "", ...props }, ref) => {
-    const baseStyles = "bg-border";
+    let classes = "bg-border";
 
-    const orientationStyles: Record<DividerOrientation, string> = {
-      horizontal: "h-px w-full",
-      vertical: "w-px h-full",
-    };
+    if (orientation === "horizontal") {
+      classes += " h-px w-full";
+    } else if (orientation === "vertical") {
+      classes += " w-px h-full";
+    }
+
+    if (className) {
+      classes += " " + className;
+    }
 
     return (
       <div
         ref={ref}
         role="separator"
         aria-orientation={orientation}
-        className={`${baseStyles} ${orientationStyles[orientation]} ${className}`}
+        className={classes}
         {...props}
       />
     );

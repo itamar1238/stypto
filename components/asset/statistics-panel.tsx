@@ -12,35 +12,30 @@ export function StatisticsPanel({
   rank,
 }: StatisticsPanelProps) {
   return (
-    <section className="mb-8">
-      <div className="mb-4">
-        <Text variant="label" color="muted">
-          Statistics
-        </Text>
-      </div>
-      <Card>
-        <div className="grid grid-cols-3 gap-6">
+    <section className="mb-10">
+      <Card padding="md">
+        <div className="grid grid-cols-3 gap-8">
           <div>
-            <Text variant="body" color="muted" className="mb-2">
+            <Text variant="body" color="muted" className="mb-1.5 text-xs">
               Market cap
             </Text>
-            <Text variant="numeric" className="text-lg">
+            <Text variant="numeric" className="text-base">
               ${(marketCap / 1_000_000_000).toFixed(2)}B
             </Text>
           </div>
           <div>
-            <Text variant="body" color="muted" className="mb-2">
+            <Text variant="body" color="muted" className="mb-1.5 text-xs">
               Volume (24h)
             </Text>
-            <Text variant="numeric" className="text-lg">
+            <Text variant="numeric" className="text-base">
               ${(volume24h / 1_000_000).toFixed(2)}M
             </Text>
           </div>
           <div>
-            <Text variant="body" color="muted" className="mb-2">
+            <Text variant="body" color="muted" className="mb-1.5 text-xs">
               Rank
             </Text>
-            <Text variant="numeric" className="text-lg">
+            <Text variant="numeric" className="text-base">
               #{rank}
             </Text>
           </div>

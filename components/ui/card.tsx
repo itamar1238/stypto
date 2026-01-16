@@ -6,22 +6,27 @@ interface CardProps extends ComponentPropsWithoutRef<"div"> {
 
 const Card = forwardRef<HTMLDivElement, CardProps>(
   ({ padding = "md", className = "", children, ...props }, ref) => {
-    const baseStyles =
-      "bg-surface border border-border rounded-[var(--radius)]";
+    let classes =
+      "bg-surface border border-border/50 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1";
 
-    const paddingStyles = {
-      none: "",
-      sm: "p-3",
-      md: "p-4",
-      lg: "p-6",
-    };
+    // Add padding classes
+    if (padding === "none") {
+      // No padding
+    } else if (padding === "sm") {
+      classes += " p-3";
+    } else if (padding === "md") {
+      classes += " p-4";
+    } else if (padding === "lg") {
+      classes += " p-6";
+    }
+
+    // Add custom className if provided
+    if (className) {
+      classes += " " + className;
+    }
 
     return (
-      <div
-        ref={ref}
-        className={`${baseStyles} ${paddingStyles[padding]} ${className}`}
-        {...props}
-      >
+      <div ref={ref} className={classes} {...props}>
         {children}
       </div>
     );

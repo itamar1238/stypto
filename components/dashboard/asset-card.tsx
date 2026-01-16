@@ -32,21 +32,19 @@ export function AssetCard({
 
   return (
     <Card padding="md">
-      <div className="space-y-4">
+      <div className="space-y-3">
         {/* Symbol & Name */}
         <div>
           <Text variant="bodyLarge" className="font-semibold">
             {symbol}
           </Text>
-          <Text variant="body" color="muted" className="mt-1">
+          <Text variant="body" color="muted" className="text-sm">
             {name}
           </Text>
         </div>
 
-        <Divider />
-
-        {/* Price */}
-        <div>
+        {/* Price & Change */}
+        <div className="flex items-baseline gap-3">
           <Text variant="numeric" className="text-2xl">
             $
             {price.toLocaleString("en-US", {
@@ -54,11 +52,7 @@ export function AssetCard({
               maximumFractionDigits: 2,
             })}
           </Text>
-        </div>
-
-        {/* % Change */}
-        <div>
-          <Text variant="numeric" color={changeColor}>
+          <Text variant="numeric" color={changeColor} className="text-base">
             {isPositive ? "+" : ""}
             {percentChange24h.toFixed(2)}%
           </Text>
@@ -66,7 +60,7 @@ export function AssetCard({
 
         {/* Sparkline */}
         {priceHistory.length > 0 && (
-          <div className="pt-2">
+          <div className="pt-1">
             <MiniChart data={priceHistory} trend={trend} />
           </div>
         )}
@@ -75,9 +69,9 @@ export function AssetCard({
         {aiSignal && (
           <>
             <Divider />
-            <div className="flex items-center justify-between">
-              <Text variant="label" color="muted">
-                Signal
+            <div className="flex items-center justify-between pt-1">
+              <Text variant="label" color="muted" className="text-xs">
+                AI Signal
               </Text>
               <div className="flex items-center gap-2">
                 <Text
@@ -89,6 +83,7 @@ export function AssetCard({
                       ? "negative"
                       : "muted"
                   }
+                  className="text-sm capitalize"
                 >
                   {aiSignal}
                 </Text>
