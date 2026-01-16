@@ -1,8 +1,8 @@
-import { Text } from "@/components/ui";
-import { SearchBar } from "@/components/explore/search-bar";
-import { AssetList } from "@/components/explore/asset-list";
+import { Navigation } from "@/components/navigation";
+import { ExploreClient } from "@/components/explore/explore-client";
 import { searchAssets } from "@/lib/db/models/asset";
-import { getLatestAIInsightsBySymbols } from "@/lib/db/models/ai-insight";
+import { getCurrentUserId } from "@/lib/auth/session";
+import { getUserFavorites } from "@/lib/db/models/user";
 
 interface PageProps {
   searchParams: Promise<{ q?: string }>;
@@ -14,36 +14,26 @@ export default async function ExplorePage({ searchParams }: PageProps) {
   // Fetch assets based on search query
   const assetsData = await searchAssets(query || "");
 
-  // Fetch AI insights for all assets (optional - won't break if none exist)
-  const symbols = assetsData.map((asset) => asset.symbol);
-  const insightsMap = await getLatestAIInsightsBySymbols(symbols);
+  // Get user's favorites
+  const userId = await getCurrentUserId();
+  const favoriteSymbols = userId ? await getUserFavorites(userId) : [];
 
-  const assets = assetsData.map((asset) => {
-    const insight = insightsMap.get(asset.symbol);
-    return {
-      symbol: asset.symbol,
-      name: asset.name,
-      price: asset.price.usd,
-      percentChange24h: asset.percentChange24h,
-      rank: asset.rank,
-      aiSignal: insight?.signal,
-      aiConfidence: insight?.confidence,
-    };
-  });
+  const assets = assetsData.map((asset) => ({
+    id: asset._id.toString(),
+    symbol: asset.symbol,
+    name: asset.name,
+    price: asset.price.usd,
+    change24h: asset.percentChange24h,
+    marketCap: asset.marketCap,
+    volume24h: asset.volume24h,
+    rank: asset.rank,
+    isFavorite: favoriteSymbols.includes(asset.symbol),
+  }));
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-5xl px-6 py-12 sm:px-8 lg:px-12">
-        <header className="mb-12">
-          <Text as="h1" variant="display">
-            Explore
-          </Text>
-        </header>
-
-        <SearchBar initialQuery={query} />
-
-        <AssetList assets={assets} />
-      </div>
+      <Navigation />
+      <ExploreClient initialAssets={assets} initialQuery={query || ""} />
     </div>
   );
 }

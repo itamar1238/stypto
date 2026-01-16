@@ -129,7 +129,7 @@ export function DashboardClient({
                     handleToggleFavorite(asset.symbol, "remove");
                   }}
                   disabled={isLoading === asset.symbol}
-                  className="text-primary hover:text-secondary transition-colors disabled:opacity-50 flex-shrink-0 ml-3"
+                  className="text-primary hover:text-secondary transition-colors disabled:opacity-50 flex-shrink-0 ml-3 cursor-pointer"
                   aria-label="Unpin asset"
                 >
                   <svg
@@ -279,7 +279,7 @@ export function DashboardClient({
                     handleToggleFavorite(asset.symbol, "add");
                   }}
                   disabled={isLoading === asset.symbol}
-                  className="text-muted hover:text-primary transition-colors disabled:opacity-50 flex-shrink-0 ml-3"
+                  className="text-muted hover:text-primary transition-colors disabled:opacity-50 flex-shrink-0 ml-3 cursor-pointer"
                   aria-label="Pin asset"
                 >
                   <svg
